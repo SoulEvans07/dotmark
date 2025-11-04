@@ -16,6 +16,7 @@ export default function App() {
       <a href="https://crxjs.dev/vite-plugin" target="_blank" rel="noreferrer">
         <img src={crxLogo} className="logo crx" alt="crx logo" />
       </a>
+      <div className="bg-emerald-900 text-emerald-50 font-bold">Hello Tailwind!</div>
       <HelloWorld msg="Vite + React + CRXJS" />
     </div>
   )

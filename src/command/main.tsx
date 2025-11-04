@@ -1,7 +1,12 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import { CommandPalette } from "./palette";
-import "./styles.css";
+import twUrl from "./index.css?url";
+
+function resolveExtUrl(url: string) {
+  if (/^(https?:|chrome-extension:)/.test(url)) return url;      // dev or already absolute
+  return chrome.runtime.getURL(url.replace(/^\//, ""));          // "assets/..." -> "chrome-extension://<id>/assets/..."
+}
 
 function mountShadowRoot() {
   const hostId = "__command_palette_host__";
@@ -23,7 +28,9 @@ function mountShadowRoot() {
   // style isolation for fonts etc.
   const styleReset = document.createElement("link");
   styleReset.rel = "stylesheet";
-  styleReset.href = chrome.runtime.getURL("content/styles.css");
+  // styleReset.href = chrome.runtime.getURL("src/command/index.css");
+  styleReset.href = resolveExtUrl(twUrl);
+  styleReset.id = "__command_palette_style_reset__";
   shadow.appendChild(styleReset);
 
   const mount = document.createElement("div");
@@ -77,7 +84,12 @@ function App() {
     []
   );
 
-  return <CommandPalette open={open} onClose={close} commands={commands} placeholder="Type a command…" />;
+  return (
+    <>
+      <div className="bg-emerald-900 text-emerald-50 font-bold">Hello Tailwind!</div>
+      <CommandPalette open={open} onClose={close} commands={commands} placeholder="Type a command…" />
+    </>
+  );
 }
 
 (() => {

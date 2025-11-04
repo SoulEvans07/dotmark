@@ -38,8 +38,12 @@ export default defineManifest({
   },
   web_accessible_resources: [
     {
-      resources: ["src/command/styles.css"],
+      resources: ["src/command/index.css"],
       matches: ["https://*/*"],
+    },
+    {
+      resources: ["assets/*.css"],
+      matches: ["<all_urls>"],
     },
   ],
   commands: {

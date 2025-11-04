@@ -1,4 +1,5 @@
-/* src/content/styles.css */
+@import "tailwindcss";
+
 :host, :root { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
 * { box-sizing: border-box; }
 
