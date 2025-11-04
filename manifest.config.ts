@@ -18,16 +18,30 @@ export default defineManifest({
     },
     default_popup: "src/popup/index.html",
   },
-  permissions: ["sidePanel", "contentSettings"],
+  permissions: ["sidePanel", "contentSettings", "scripting", "tabs", "commands"],
   content_scripts: [
     {
       js: ["src/content/main.tsx"],
+      matches: ["https://*/*"],
+    },
+    {
+      js: ["src/command/main.tsx"],
       matches: ["https://*/*"],
     },
   ],
   side_panel: {
     default_path: "src/sidepanel/index.html",
   },
+  background: {
+    service_worker: "src/background.ts",
+    type: "module",
+  },
+  web_accessible_resources: [
+    {
+      resources: ["src/command/styles.css"],
+      matches: ["https://*/*"],
+    },
+  ],
   commands: {
     "toggle-command-palette": {
       suggested_key: {
